@@ -18,35 +18,24 @@
 - Quyền sudo
 - Domain đã trỏ về IP server
 
-### Bước 1: SSH vào server
+### Deploy nhanh
 
 ```bash
+# 1. SSH vào server
 ssh ubuntu@your-server-ip
-```
 
-### Bước 2: Clone repository
-
-```bash
+# 2. Clone repository
 cd /var/www
 sudo git clone https://github.com/thanhzalo1610/legalai.git
 cd legalai
+
+# 3. Cấp quyền và chạy scripts
+sudo chmod +x deploy-direct.sh setup-nginx.sh
+sudo ./deploy-direct.sh
+sudo ./setup-nginx.sh
 ```
 
-### Bước 3: Chạy script deploy
-
-```bash
-chmod +x deploy.sh
-sudo ./deploy.sh
-```
-
-Script sẽ tự động:
-- Cài đặt .NET Core 8 Runtime
-- Cài đặt và cấu hình Nginx
-- Tạo systemd service
-- Cấu hình firewall
-- Khởi động ứng dụng
-
-### Bước 4: Kiểm tra
+### Kiểm tra
 
 ```bash
 # Kiểm tra service
