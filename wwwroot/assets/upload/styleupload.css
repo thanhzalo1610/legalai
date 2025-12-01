@@ -1,0 +1,107 @@
+﻿#uploader {
+    padding: 1em;
+    position: relative
+}
+
+    #uploader #uploaderCont #dragandrophandler {
+        flex-direction: column;
+        background: none;
+        height: 30vh;
+        min-height: 180px;
+        border: 1px solid #fff;
+        border-radius:10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 400ms
+    }
+
+        #uploader #uploaderCont #dragandrophandler > * {
+            transition: all 400ms
+        }
+
+        #uploader #uploaderCont #dragandrophandler svg {
+            width: 100px;
+            height: 3.3em;
+            opacity: 0.12;
+            margin-bottom: 7px
+        }
+
+        #uploader #uploaderCont #dragandrophandler label {
+            margin-left: 5px;
+            color: #dbaa33;
+            cursor: pointer;
+            border: 1px solid #dbaa33;
+            padding: 10px;
+            list-style: none;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+            #uploader #uploaderCont #dragandrophandler label:hover {
+                text-decoration: none;
+                background: #dbaa33;
+                color:#000;
+            }
+
+        #uploader #uploaderCont #dragandrophandler.active {
+            box-shadow: 0 0 18px 2px inset #979797;
+            background: #bbd3ff
+        }
+
+            #uploader #uploaderCont #dragandrophandler.active svg {
+                transform: translateY(11px);
+                height: 3.8em;
+                opacity: 1;
+                fill: #fff
+            }
+
+            #uploader #uploaderCont #dragandrophandler.active span {
+                opacity: 0
+            }
+
+    #uploader #uploaderCont .row.fileQueue {
+        padding: 1% 0;
+        border-bottom: thin solid #e6e6e6;
+        opacity: 0
+    }
+
+        #uploader #uploaderCont .row.fileQueue > div {
+            display: flex;
+            align-items: center
+        }
+
+            #uploader #uploaderCont .row.fileQueue > div.name b {
+                overflow: hidden;
+                text-overflow: ellipsis
+            }
+
+            #uploader #uploaderCont .row.fileQueue > div.remove {
+                justify-content: flex-end
+            }
+
+    #uploader #uploaderCont .row.queueSrc {
+        display: none
+    }
+
+    #uploader #uploaderCont .row.ulProgress {
+        display: none;
+        height: 16px;
+        width: 100%
+    }
+
+        #uploader #uploaderCont .row.ulProgress .col {
+            position: absolute;
+            top: 28%;
+            left: 0
+        }
+
+        #uploader #uploaderCont .row.ulProgress .progress-bar {
+            width: 0
+        }
+
+    #uploader #uploaderCont .submit {
+        display: none;
+        margin-top: 17px
+    }
+

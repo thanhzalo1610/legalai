@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  legalai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: legalai_app
+    ports:
+      - "3000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:80
+    volumes:
+      - ./appsettings.production.json:/app/appsettings.json:ro
+      - legalai_keys:/var/www/legalai/keys
+    restart: unless-stopped
+    networks:
+      - legalai_network
+
+volumes:
+  legalai_keys:
+    driver: local
+
+networks:
+  legalai_network:
+    driver: bridge
